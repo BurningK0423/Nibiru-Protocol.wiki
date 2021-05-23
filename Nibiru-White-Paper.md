@@ -97,7 +97,7 @@ The game theory discussed by economists generally refers to non-cooperative game
 
 The equilibrium concepts corresponding to the above four games are: Nash equilibrium, subgame perfect Nash equilibrium, Bayesian Nash equilibrium, and perfect Bayesian equilibrium.
 
-Refined Bayesian equilibrium is a strategic combination: s*(q)= (s*l(ql),...,s*n(qn)) and a posterior probability combination: p= (pl,...,pn), satisfying: (P) for All participants i, in each information set h, s*i(qi)I argmax Spi (q-i |a-i)ui (si, s*-i, qi) si q-i. (B) pi (qi | ai) is obtained from the prior probability pi (qi | qi), the observed ai, and the optimal strategy s*-i (-) using Bayes' rule (when possible).
+Refined Bayesian equilibrium is a strategic combination: _s*(q)= (s*l(ql),...,s*n(qn)) and a posterior probability combination: p= (pl,...,pn), satisfying: (P) for All participants i, in each information set h, s*i(qi)I argmax Spi (q-i |a-i)ui (si, s*-i, qi) si q-i. (B) pi (qi | ai) is obtained from the prior probability pi (qi | qi), the observed ai, and the optimal strategy s*-i (-) using Bayes' rule (when possible)_.
 
 (P) is the refinement condition, which means that given the strategy s*-i=(s*1,…,s*i-1, s*i+1,…,s*n) of other participants and the participants. The posterior probability pi(qi|ai) of i, the strategy of each participant i is optimal in all subsequent games starting from the information set h. In other words, all participants are sequential and rational.
 
