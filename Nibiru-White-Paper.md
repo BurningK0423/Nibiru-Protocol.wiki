@@ -1,16 +1,10 @@
-//////////////////////////////////////////////////////////
-//                                                      //  
-//                                                      //
-//                                                      // 
-//                    Acknowledgements                  //
-//             Thank you to our dear friends:           //
-//  Dr. Jacobs from the University of Nebraska–Lincoln  //
-//    Dr Thurman from the University of Pennsylvania    //
-//            and the NIU Chinese fan community         //
-//                                                      //
-//                                                      //
-//                                                      //
-//////////////////////////////////////////////////////////
+
+                    Acknowledgements                  
+             Thank you to our dear friends:           
+  Dr. Jacobs from the University of Nebraska–Lincoln  
+    Dr Thurman from the University of Pennsylvania    
+            and the NIU Chinese fan community         
+
 
 
 # **1.1.Introduction**
