@@ -181,134 +181,134 @@ ERC20 is a piece of code. Some of its functions include name, abbreviation, maxi
 After writing a standard ERC20 smart contract, a third-party organization will use the pre-written custom code to establish communication with the token contract, so that people can start trading tokens or deposit them in their wallets.
 
 **### ERC-20 defines three optional functions:**
-// Token name. For example, "SleepismToken".
-function name() view returns (string name);
-//Token symbol. By convention, all capital letters are generally used, such as "SLPT".
-function symbol() view returns (string symbol);
-//The number of decimal places. Many tokens use the same setting as ETH, which is 18 bits.
-//This only affects how the currency amount is displayed in the user interface. The tokens themselves are uniformly represented by uint256.
-function decimal() view returns (uint8 decimals);ecimal() view returns (uint8 decimals);
+`// Token name. For example, "SleepismToken".`
+`function name() view returns (string name);`
+`//Token symbol. By convention, all capital letters are generally used, such as "SLPT".`
+`function symbol() view returns (string symbol);`
+`//The number of decimal places. Many tokens use the same setting as ETH, which is 18 bits.`
+`//This only affects how the currency amount is displayed in the user interface. The tokens themselves are uniformly represented by uint256.`
+`function decimal() view returns (uint8 decimals);ecimal() view returns (uint8 decimals);`
 
 Since these three functions all return constants, they can also be defined in the following abbreviated form in Solidity. The solc compiler will automatically generate bytecode equivalent to the above interface.
 
-string public name = "Sleepism Token";
-string public symbol = "SLPT";
-uint8 public decimal = 18;
-function totalSupply() view returns (uint256 totalSupply);
-string public name = "Sleepism Token";
-string public symbol = "SLPT";
-uint8 public decimal = 18;
-ERC20 defines six functions that must be declared:
-Total amount of tokens.
-function totalSupply() view returns (uint256 totalSupply);
-//Query the token balance under the specified address.
-function balanceOf(address _owner) view returns (uint256 balance); 
+`string public name = "Sleepism Token";`
+`string public symbol = "SLPT";`
+`uint8 public decimal = 18;`
+`function totalSupply() view returns (uint256 totalSupply);`
+`string public name = "Sleepism Token";`
+`string public symbol = "SLPT";`
+`uint8 public decimal = 18;`
+`ERC20 defines six functions that must be declared:`
+`Total amount of tokens.`
+`function totalSupply() view returns (uint256 totalSupply);`
+`//Query the token balance under the specified address.`
+`function balanceOf(address _owner) view returns (uint256 balance); `
 
-function transfer(address _to, uint256 _value) returns (bool success);
-function transferFrom(address _from, address _to, uint256 _value)
-returns (bool success);
-//If the source address does not have a sufficient amount of tokens, the function should throw an exception.
-//Even if zero tokens are transferred, the Transfer event should be triggered (explained below).
-function transfer(address _to, uint256 _value) returns (bool success);
-//A transfer function similar to transfer. The difference is that you can specify a forwarding address.
-//If the current address is authorized by the outgoing address, it can act as a proxy for the transfer operation.
-function transferFrom(address _from, address _to, uint256 _value)
-returns (bool success);
+`function transfer(address _to, uint256 _value) returns (bool success);`
+`function transferFrom(address _from, address _to, uint256 _value)`
+`returns (bool success);`
+`//If the source address does not have a sufficient amount of tokens, the function should throw an exception.`
+`//Even if zero tokens are transferred, the Transfer event should be triggered (explained below).`
+`function transfer(address _to, uint256 _value) returns (bool success);`
+`//A transfer function similar to transfer. The difference is that you can specify a forwarding address.`
+`//If the current address is authorized by the outgoing address, it can act as a proxy for the transfer operation.`
+`function transferFrom(address _from, address _to, uint256 _value)`
+`returns (bool success);`
 
-function approve(address _spender, uint256 _value) returns (bool success);
-// Query designation//Authorize the specific transfer amount of the specified address.
-//The authorized address can call the transferFrom function multiple times instead of the source address to transfer, and the total value does not exceed _value.
-//In actual use, you should call approve(_spender, 0) before resetting the quota.
-// Wait for the transaction to be confirmed before calling approve(_spender, newAllowance)o
-//If you call approve directly, the authorized address has the opportunity to transfer tokens higher than the specified amount.
-function approve(address _spender, uint256 _value) returns (bool success);
-//Query the remaining transfer limit of the specified authorized address.
-The remaining transfer limit of the authorized address.
-function allowance(address _owner, address _spender) view returns (uint256 remaining); 
+`function approve(address _spender, uint256 _value) returns (bool success);`
+`// Query designation//Authorize the specific transfer amount of the specified address.`
+`//The authorized address can call the transferFrom function multiple times instead of the source address to transfer, and the total value does not exceed _value.`
+`//In actual use, you should call approve(_spender, 0) before resetting the quota.`
+`// Wait for the transaction to be confirmed before calling approve(_spender, newAllowance)o`
+`//If you call approve directly, the authorized address has the opportunity to transfer tokens higher than the specified amount.`
+`function approve(address _spender, uint256 _value) returns (bool success);`
+`//Query the remaining transfer limit of the specified authorized address.`
+`The remaining transfer limit of the authorized address.`
+`function allowance(address _owner, address _spender) view returns (uint256 remaining); `
 
 
 Ethereum Request for Comments 721 (ERC-721  Standard)
 
-ERC-721 is somewhat similar to ERC-20, but because it manages NFTs, the semantics of the functions are different. Each ERC-721 asset under the contract has an independent uint256 type number (_tokenld in the code below).
+`ERC-721 is somewhat similar to ERC-20, but because it manages NFTs, the semantics of the functions are different. Each ERC-721 asset under the contract has an independent uint256 type number (_tokenld in the code below).`
 
-**### ERC-721  event:**
-//Transfer event. Triggered when the ownership of the asset corresponding to _tokenld is transferred from the _from address to the _to address.
-event Transfer(address indexed _from, address indexed _to, uint256 _tokenld);
-//Authorized transfer event. Triggered when the _tokenld asset controlled by the _owner address is authorized to the .approved address.
-//When a transfer event occurs, the authorized address of the corresponding asset should be cleared.
-event Approval(address indexed _owner, address indexed _approved, uint256 _tokenld);
-(address indexed _owner, address indexed _operator, bool _approved);
-event Approval(address indexed _owner, address indexed _approved, uint256 _tokenld);
-//Authorization management events. _owner address authorization or cancellation of authorization. Triggered when the management right of the operator address.
-event ApprovalForAll(address indexed _owner, address indexed _operator, bool _approved);
-**### ERC-721 function:**
-//Query the total number of NFTs owned by the _owner address.
-function balanceOf(address _owner) external view returns (uint256);
-//Query the address of the _tokenld asset.
-function ownerOf(uint256 _tokenld) external view returns (address);
-ool _approved);
-**### ERC-721 function:**
-//Query the total number of NFTs owned by the _owner address.
-function balanceOf(address _owner) external view returns (uint256);
-//Query the address of the _tokenld asset.
-function ownerOf(uint256 _tokenld) external view returns (address);
-//Transfer the _tokenld assets owned by the _from address to the _to address.
-//The caller must be the asset owner or an authorized address, otherwise an exception will be thrown.
-function transferFrom(address _from, address _to, uint256 _tokenld) external payable;
-//Asset transfer function similar to transferFrom.
-//It will additionally check the validity of the _to address and _tokenId, and if _to is the contract address,
-//It will also trigger its onERC-721 Received callback function.
-//Transfer the _tokenld assets owned by the _from address to the _to address.
-//The caller must be the asset owner or an authorized address, otherwise an exception will be thrown.
-function transferFrom(address _from, address _to, uint256 _tokenld) external payable;
-//Asset transfer function similar to transferFrom.
-//It will additionally check the validity of the _to address and _tokenId, and if _to is the contract address,
-//It will also trigger its onERC-721 Received callback function.
-function safeTransferFrom(address _from, address _to, uint256 _tokenId) external payable;
-//Asset transfer function similar to the above interface.
-//The only difference is that additional custom parameters can be passed in.
-function safeTransferFrom(address _from, address _to, uint256 _tokenId) external payable;
-//Asset transfer function similar to the above interface.
-//The only difference is that additional custom parameters can be passed in.
-function safeTransferFrom(address _from, address _to, uint256 _tokenId, bytes data) external payable;
+`**### ERC-721  event:**`
+`//Transfer event. Triggered when the ownership of the asset corresponding to _tokenld is transferred from the _from address to the _to address.`
+`event Transfer(address indexed _from, address indexed _to, uint256 _tokenld);`
+`//Authorized transfer event. Triggered when the _tokenld asset controlled by the _owner address is authorized to the .approved address.`
+`//When a transfer event occurs, the authorized address of the corresponding asset should be cleared.`
+`event Approval(address indexed _owner, address indexed _approved, uint256 _tokenld);`
+`(address indexed _owner, address indexed _operator, bool _approved);`
+`event Approval(address indexed _owner, address indexed _approved, uint256 _tokenld);`
+`//Authorization management events. _owner address authorization or cancellation of authorization. Triggered when the management right of the operator address.`
+`event ApprovalForAll(address indexed _owner, address indexed _operator, bool _approved);`
+`**### ERC-721 function:**`
+`//Query the total number of NFTs owned by the _owner address.`
+`function balanceOf(address _owner) external view returns (uint256);`
+`//Query the address of the _tokenld asset.`
+`function ownerOf(uint256 _tokenld) external view returns (address);`
+`ool _approved);`
+`**### ERC-721 function:**`
+`//Query the total number of NFTs owned by the _owner address.`
+`function balanceOf(address _owner) external view returns (uint256);`
+`//Query the address of the _tokenld asset.`
+`function ownerOf(uint256 _tokenld) external view returns (address);`
+`//Transfer the _tokenld assets owned by the _from address to the _to address.`
+`//The caller must be the asset owner or an authorized address, otherwise an exception will be thrown.`
+`function transferFrom(address _from, address _to, uint256 _tokenld) external payable;`
+`//Asset transfer function similar to transferFrom.`
+`//It will additionally check the validity of the _to address and _tokenId, and if _to is the contract address,`
+`//It will also trigger its onERC-721 Received callback function.`
+`//Transfer the _tokenld assets owned by the _from address to the _to address.`
+`//The caller must be the asset owner or an authorized address, otherwise an exception will be thrown.`
+`function transferFrom(address _from, address _to, uint256 _tokenld) external payable;`
+`//Asset transfer function similar to transferFrom.`
+`//It will additionally check the validity of the _to address and _tokenId, and if _to is the contract address,`
+`//It will also trigger its onERC-721 Received callback function.`
+`function safeTransferFrom(address _from, address _to, uint256 _tokenId) external payable;`
+`//Asset transfer function similar to the above interface.`
+`//The only difference is that additional custom parameters can be passed in.`
+`function safeTransferFrom(address _from, address _to, uint256 _tokenId) external payable;`
+`//Asset transfer function similar to the above interface.`
+`//The only difference is that additional custom parameters can be passed in.`
+`function safeTransferFrom(address _from, address _to, uint256 _tokenId, bytes data) external payable;`
 
-//Query the authorization address corresponding to the _tokenId asset.
-function getApproved(uint256 _tokenId) external view returns (address);
-//Specify or revoke the management authority of the _operator address.
-function setApprovalForAll(address _operator, bool _approved) external;
-//Query whether the _operator address has obtained the management right of the _owner address.
-function isApprovedForAll(address _owner, address _operator) external view returns (bool);
+`//Query the authorization address corresponding to the _tokenId asset.`
+`function getApproved(uint256 _tokenId) external view returns (address);`
+`//Specify or revoke the management authority of the _operator address.`
+`function setApprovalForAll(address _operator, bool _approved) external;`
+`//Query whether the _operator address has obtained the management right of the _owner address.`
+`function isApprovedForAll(address _owner, address _operator) external view returns (bool);`
 
-function symbol() external pure returns (string _symbol);
-function isApprovedForAll(address _owner, address _operator) external view returns (bool);
-ERC-721  metadata interface (optional):
-// Asset Name. For example, "SleepismCollectible".
-function name() external pure returns (string _name);
-//Asset symbol. For example, "SLPC".
-function symbol() external pure returns (string _symbol);
+`function symbol() external pure returns (string _symbol);`
+`function isApprovedForAll(address _owner, address _operator) external view returns (bool);`
+`ERC-721  metadata interface (optional):`
+`// Asset Name. For example, "SleepismCollectible".`
+`function name() external pure returns (string _name);`
+`//Asset symbol. For example, "SLPC".`
+`function symbol() external pure returns (string _symbol);`
 
-function tokenURI(uint256 _tokenld) external view returns (string);
-//Describe the URI of a tokenld asset. Point to a JSON file conforming to the ERC-721  metadata description structure. function tokenURI(uint256 _tokenld) external view returns (string);
+`function tokenURI(uint256 _tokenld) external view returns (string);`
+`//Describe the URI of a tokenld asset. Point to a JSON file conforming to the ERC-721  metadata description structure. function tokenURI(uint256 _tokenld) external view returns (string);`
 
-The metadata description structure is as follows:
-{
-"title": "Sleepism Collectible Metadata",
-"type": "object",
-"properties": {
-"name": {
-"type": "string",
-"description": "Sleep and his Half-brother Death",
-},
-"description": {
-"type": "string",
-"description": "A painting by John William Waterhouse",
-},
-"image": {
-"type": "string",
-"description": "https://i.imgur.com/sahhbd.png",
-}
-}
-}
+`The metadata description structure is as follows:`
+`{`
+`"title": "Sleepism Collectible Metadata",`
+`"type": "object",`
+`"properties": {`
+`"name": {`
+`"type": "string",`
+`"description": "Sleep and his Half-brother Death",`
+`},`
+`"description": {`
+`"type": "string",`
+`"description": "A painting by John William Waterhouse",`
+`},`
+`"image": {`
+`"type": "string",`
+`"description": "https://i.imgur.com/sahhbd.png",`
+`}`
+`}`
+`}`
 
 
 **### Ethereum Request for Comments 1155 (ERC-1155 Standard)**
