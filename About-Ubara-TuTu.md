@@ -6,6 +6,7 @@ The transfer deducts 3% handling fee, and the actual receipt is 97%.
 * 3% tax will be deducted for each transfer transaction,
 * 1% will be returned to the liquid mining pool, 
 * 1% will be destroyed, and 1% will be allocated to currency holders.
+
 **# 2.In regards to Sumerian history, Who is Ubara-TuTu？**
 Ubara-tutu (or Ubartutu) of Shuruppak was the last antediluvian king of Sumer. He was said to have reigned for 18,600 years (5 sars and 1 ner). He was the son of En-men-dur-ana, a Sumerian mythological figure often compared to Enoch, as he entered heaven without dying. Ubara-Tutu was the king of Sumer until a flood swept over his land, like Emperor Yao and Methuselah.
 After the deluge, the kingship was reestablished in the northern city of Kish, according to the Sumerian king list. Ubara-tutu is briefly mentioned in tablet XI of the Epic of Gilgamesh. He is identified as the father of Utnapishtim, a character who is instructed by the god Ea to build a boat in order to survive the coming flood.
